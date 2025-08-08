@@ -8,14 +8,14 @@
       <ul>
         {% for task in tasks %}
         <li>
-          {{ task }}<button type="submit" name="id" value="{{ task }}">
+          {{ task }}<button type="submit" name="cur" value="{{ task }}">
             Done
           </button>
         </li>
         {% endfor %}
       </ul>
 
-      <input type="text" name="task" />
+      <input type="text" name="new" />
       <button type="submit">作成</button>
     </form>
   </body>

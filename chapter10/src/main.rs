@@ -35,24 +35,29 @@ async fn todo(pool: web::Data<SqlitePool>) -> HttpResponse {
     todo.to_response()
 }
 
-#[derive(serde::Deserialize)]
+#[derive(serde::Deserialize, Debug)]
 struct Task {
-    id: Option<String>,
-    task: Option<String>,
+    cur: Option<String>,
+    new: Option<String>,
 }
 
 #[post("/update")]
 async fn update(pool: web::Data<SqlitePool>, form: web::Form<Task>) -> HttpResponse {
     let task = form.into_inner();
 
-    if let Some(id) = task.id {
+    {
+        let task = format!("{:?}", task);
+        dbg!(task);
+    }
+
+    if let Some(cur) = task.cur {
         sqlx::query("DELETE FROM tasks WHERE task = ?")
-            .bind(id)
+            .bind(cur)
             .execute(pool.as_ref())
             .await
             .unwrap();
     }
-    match task.task {
+    match task.new {
         Some(task) if !task.is_empty() => {
             sqlx::query("INSERT INTO tasks (task) VALUES (?)")
                 .bind(task)
